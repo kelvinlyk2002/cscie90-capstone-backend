@@ -1,0 +1,19 @@
+[project]
+name = "hlfills"
+version = "0.1.0"
+description = "Continuously ETL Hyperliquid wallet transactions into an S3 Parquet lake"
+requires-python = ">=3.11"
+dependencies = ["boto3>=1.40,<2", "lz4>=4.4,<5", "pyarrow>=19,<27"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+hlfills = "hlfills.pipeline:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["hlfills"]

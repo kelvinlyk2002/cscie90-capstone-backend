@@ -1,0 +1,23 @@
+[Unit]
+Description=Hyperliquid transactions ETL (catches up, then follows new hourly files)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/hyperliquid-fills-live
+EnvironmentFile=/etc/hlfills.env
+# Use the instance role (hlfills-etl-box), not an interactive `aws login` session that expires.
+Environment=AWS_CONFIG_FILE=/dev/null AWS_SHARED_CREDENTIALS_FILE=/dev/null
+# Source downloads go to disk: /tmp is RAM (tmpfs) here and would count against MemoryMax.
+Environment=TMPDIR=/var/tmp
+ExecStart=/home/ubuntu/hyperliquid-fills-live/.venv/bin/hlfills
+Restart=always
+RestartSec=30
+# One hour (fills + misc events) peaks near 450 MB while parsing and sorting.
+MemoryHigh=700M
+MemoryMax=900M
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target
